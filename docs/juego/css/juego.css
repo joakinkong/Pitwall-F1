@@ -102,3 +102,21 @@ h1 { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 800; font-style: italic; 
 #avisoGrilla { color: var(--primario); }
 
 @media (max-width: 1240px) { .col.izq, .col.der { width: 100%; } }
+
+/* Controles táctiles (solo en celulares, durante la carrera) */
+#tactil { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#tactil[hidden] { display: none; }
+#tactil button { pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 800; color: var(--texto); background: rgba(41,42,43,.55); border: 2px solid rgba(255,255,255,.28); }
+#tactil button.activo { background: rgba(255,180,167,.55); border-color: var(--primario); }
+#tactil .grupo { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 14px; align-items: flex-end; }
+#tactil .grupo.izq { left: max(14px, env(safe-area-inset-left)); }
+#tactil .grupo.der { right: max(14px, env(safe-area-inset-right)); }
+#tactil .grupo button { width: 86px; height: 86px; font-size: 26px; }
+#tactil .grupo .freno { font-size: 13px; letter-spacing: .06em; height: 70px; }
+#tactil .grupo .gas { font-size: 13px; letter-spacing: .06em; height: 110px; background: rgba(223,19,0,.5); }
+#tactil .grupo .gas.activo { background: rgba(245,54,31,.8); }
+#tactil .salir { position: absolute; bottom: max(10px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); height: 30px; padding: 0 14px; font-size: 11px; letter-spacing: .12em; }
+#tactil .girar { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px; pointer-events: auto;
+  background: rgba(18,19,20,.92); color: var(--primario); font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .08em; }
+@media (orientation: portrait) { #tactil .girar { display: flex; } }

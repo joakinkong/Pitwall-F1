@@ -33,12 +33,12 @@ export function htmlMenu(tactil) {
       <p class="sobretitulo">MINIJUEGO DE PIT WALL · MISMA PC · 1 A 2 JUGADORES</p>
       <h1>35 RACING</h1>
       <p class="bajada">Carreras 2D estilo F1 arcade en los 24 circuitos de 2026, con bots, clasificación y torneo.</p>
-      ${tactil ? '<p class="aviso">Este juego se maneja con teclado: abrilo desde una computadora.</p>' : ''}
+      ${tactil ? '<p class="aviso">En el celular se juega con botones en pantalla (un solo jugador). Ponelo en horizontal. Para dos jugadores hace falta una computadora con teclado.</p>' : ''}
       <div class="botonera-menu">
         ${boton('JUGAR', 'ir-config', '', 'primario grande')}
         <a class="btn grande" href="../index.html">VOLVER A PIT WALL</a>
       </div>
-      <p class="teclas">J1: W A S D &nbsp;·&nbsp; J2: FLECHAS &nbsp;·&nbsp; ESC: SALIR DE LA CARRERA</p>
+      <p class="teclas">${tactil ? 'BOTONES EN PANTALLA: GIRAR, ACELERAR Y FRENAR' : 'J1: W A S D &nbsp;·&nbsp; J2: FLECHAS &nbsp;·&nbsp; ESC: SALIR DE LA CARRERA'}</p>
     </div>
     <p class="creditos">Trazados de circuitos: f1-circuits-svg de Jules Roy (CC BY 4.0) · Sprites del entorno: Modern Exteriors de LimeZu · Proyecto escolar sin fines de lucro, no afiliado a la F1.</p>
   </div>`;

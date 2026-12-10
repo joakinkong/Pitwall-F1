@@ -11,6 +11,18 @@
 <body>
 <canvas id="lienzo" style="display:none"></canvas>
 <div id="pantalla"></div>
+<div id="tactil" hidden>
+  <div class="girar">GIRÁ EL CELULAR A HORIZONTAL</div>
+  <button class="salir" data-salir>SALIR</button>
+  <div class="grupo izq">
+    <button data-t="izquierda" aria-label="Girar a la izquierda">&#9664;</button>
+    <button data-t="derecha" aria-label="Girar a la derecha">&#9654;</button>
+  </div>
+  <div class="grupo der">
+    <button data-t="frenar" class="freno" aria-label="Frenar">FRENO</button>
+    <button data-t="acelerar" class="gas" aria-label="Acelerar">ACEL.</button>
+  </div>
+</div>
 <noscript><p style="color:#e3e2e3;padding:2rem">35 Racing necesita JavaScript.</p></noscript>
 <script type="module" src="js/main.js"></script>
 </body>

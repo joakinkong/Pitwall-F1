@@ -18,6 +18,7 @@ const PX_POR_UNIDAD_UI = ANCHO_UI / (Config.ANCHO_MUNDO * Config.ZOOM_CAMARA); /
 const lienzo = document.getElementById('lienzo');
 const ctx = lienzo.getContext('2d');
 const pantalla = document.getElementById('pantalla');
+const panelTactil = document.getElementById('tactil');
 
 const circuitosCargados = new Map();
 let recursosEntorno = null;
@@ -29,8 +30,10 @@ let acumulado = 0;
 let tiempoTerminada = 0;
 let ultimoCuadro = 0;
 const teclas = new Set();
+const tactil = { acelerar: false, frenar: false, izquierda: false, derecha: false };
 
-const esTactil = window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(hover: hover)').matches;
+// Celular o tablet sin mouse; con ?tactil en la dirección se fuerza (sirve para probar en una PC).
+const esTactil = (window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(hover: hover)').matches) || location.search.includes('tactil');
 
 // ---------------- Carga de circuitos ----------------
 async function cargarCircuito(archivo) {
@@ -67,6 +70,7 @@ function mostrar(nueva) {
   const esCarrera = nueva === 'carrera';
   pantalla.style.display = esCarrera ? 'none' : '';
   lienzo.style.display = esCarrera ? 'block' : 'none';
+  panelTactil.hidden = !(esCarrera && esTactil);
   if (nueva === 'menu') pantalla.innerHTML = htmlMenu(esTactil);
   else if (nueva === 'config') renderConfig();
 }
@@ -89,7 +93,7 @@ const personas = () => org.listaCompetidores().filter((c) => !c.esBot());
 
 function cambiarPersonas(cantidad) {
   const actuales = personas();
-  const deseada = Math.max(1, Math.min(Config.MAX_PERSONAS_LOCALES, cantidad));
+  const deseada = Math.max(1, Math.min(esTactil ? 1 : Config.MAX_PERSONAS_LOCALES, cantidad)); // en el celular hay un solo juego de botones
   if (deseada > actuales.length) {
     if (!org.hayLugar()) {
       const bot = org.ultimoBot();
@@ -222,6 +226,12 @@ function leerEntradas() {
       izq = izq || (teclas.has(c.izquierda) ? 1 : 0);
       der = der || (teclas.has(c.derecha) ? 1 : 0);
     }
+    if (i === 0) { // los botones táctiles manejan al primer jugador
+      e.acelerar = e.acelerar || tactil.acelerar;
+      e.frenar = e.frenar || tactil.frenar;
+      izq = izq || (tactil.izquierda ? 1 : 0);
+      der = der || (tactil.derecha ? 1 : 0);
+    }
     e.giro = izq - der;
   });
 }
@@ -254,6 +264,7 @@ function irAResultados() {
   }
   pantalla.style.display = '';
   lienzo.style.display = 'none';
+  panelTactil.hidden = true;
 }
 
 function salirDeLaCarrera() {
@@ -335,7 +346,7 @@ function dibujarCarrera(alfa, dt) {
   });
   dibujarTorre(ctx, orden, ids, pilotoDe, carrera.vueltasTotales, clasificacion);
   carreraVista.minimapa.dibujar(ctx, orden, ids, pilotoDe);
-  dibujarAyuda(ctx, (n === 1 ? 'Flechas o WASD' : 'J1: WASD   J2: flechas') + '  ·  ESC: menú');
+  if (!esTactil) dibujarAyuda(ctx, (n === 1 ? 'Flechas o WASD' : 'J1: WASD   J2: flechas') + '  ·  ESC: menú');
 
   let principal = '';
   let secundario = '';
@@ -401,6 +412,17 @@ window.addEventListener('keydown', (e) => {
 });
 window.addEventListener('keyup', (e) => teclas.delete(e.code));
 window.addEventListener('blur', () => teclas.clear());
+
+// Botones táctiles: pointer events, así se pueden apretar varios a la vez (girar y acelerar).
+for (const boton of panelTactil.querySelectorAll('[data-t]')) {
+  const campo = boton.dataset.t;
+  const poner = (valor) => { tactil[campo] = valor; boton.classList.toggle('activo', valor); };
+  boton.addEventListener('pointerdown', (e) => { e.preventDefault(); boton.setPointerCapture(e.pointerId); poner(true); });
+  for (const fin of ['pointerup', 'pointercancel', 'lostpointercapture']) boton.addEventListener(fin, () => poner(false));
+  boton.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+panelTactil.querySelector('[data-salir]').addEventListener('click', () => { if (escena === 'carrera') salirDeLaCarrera(); });
+window.addEventListener('blur', () => { for (const k of Object.keys(tactil)) tactil[k] = false; });
 
 org = organizadorNuevo();
 mostrar('menu');
