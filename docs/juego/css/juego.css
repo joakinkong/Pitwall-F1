@@ -1,0 +1,104 @@
+/* 35 Racing (versión web). Misma paleta y tipografías que PIT WALL. */
+:root {
+  --fondo: #121314; --s-min: #0d0e0f; --s-baja: #1b1c1d; --s-alta: #292a2b; --s-max: #343536;
+  --texto: #e3e2e3; --suave: #a1a1aa; --apagado: #71717a;
+  --primario: #ffb4a7; --secundario: #47efda; --rojo: #df1300; --oro: #ffd700;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--texto); font-family: 'Inter', sans-serif; overflow: hidden; }
+#lienzo { position: fixed; inset: 0; width: 100vw; height: 100vh; background: var(--fondo); }
+#pantalla { position: fixed; inset: 0; overflow: auto; }
+h1, h2, .btn, .et, .sobretitulo, .sub, .num, .pos { font-family: 'Space Grotesk', sans-serif; }
+
+/* Botones */
+.btn { background: var(--s-alta); color: var(--texto); border: 1px solid rgba(255,255,255,.06); padding: 0 14px; height: 34px; font-weight: 700; font-size: 12px;
+  letter-spacing: .1em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; transition: background .12s, color .12s; }
+.btn:hover:not(:disabled) { background: var(--s-max); color: var(--primario); }
+.btn:disabled { color: var(--apagado); cursor: default; opacity: .6; }
+.btn.primario { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn.primario:hover:not(:disabled) { background: #f5361f; color: #fff; }
+.btn.grande { height: 48px; font-size: 14px; padding: 0 28px; }
+.btn.flecha { width: 48px; height: 30px; padding: 0; font-size: 16px; }
+.btn.mini { height: 25px; padding: 0 8px; font-size: 11px; min-width: 26px; }
+.btn.nivel { min-width: 82px; }
+.btn.ancho { flex: 1; height: 30px; }
+.btn.pestania { height: 30px; min-width: 130px; }
+
+/* Menú principal */
+.menu { min-height: 100%; display: flex; flex-direction: column; padding: 18px 28px;
+  background: radial-gradient(ellipse at 70% 20%, rgba(223,19,0,.18), transparent 55%), radial-gradient(ellipse at 10% 90%, rgba(71,239,218,.07), transparent 50%), var(--fondo); }
+.marca-pitwall { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; text-decoration: none; color: var(--primario);
+  font-family: 'Space Grotesk', sans-serif; font-weight: 900; font-style: italic; font-size: 1.5rem; letter-spacing: -.04em; padding: 4px 10px 4px 4px; border: 1px solid transparent; }
+.marca-pitwall svg { width: 34px; height: 34px; }
+.marca-pitwall:hover { border-color: rgba(255,180,167,.35); background: rgba(255,180,167,.06); }
+.portada { margin: auto; text-align: center; max-width: 640px; padding: 24px 0; }
+.logo-grande { width: 120px; height: 120px; image-rendering: auto; filter: drop-shadow(0 6px 24px rgba(223,19,0,.45)); }
+.sobretitulo { color: var(--secundario); font-size: 11px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; margin: 8px 0 0; display: block; }
+h1 { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 800; font-style: italic; letter-spacing: -.05em; margin: 4px 0 10px; color: var(--primario); line-height: .95; }
+.bajada { color: var(--suave); font-size: 15px; margin: 0 0 24px; }
+.aviso { color: var(--primario); border: 1px solid rgba(255,180,167,.35); padding: 10px 14px; font-size: 13px; }
+.botonera-menu { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.creditos { color: var(--apagado); font-size: 10px; text-align: center; margin: 0; padding-top: 8px; }
+.teclas { color: var(--apagado); font-size: 11px; letter-spacing: .15em; margin-top: 26px; font-family: 'Space Grotesk', sans-serif; }
+
+/* Configuración */
+.config, .resultados { padding: 18px 28px 20px; max-width: 1280px; margin: 0 auto; }
+.titular h2 { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; margin: 0 0 12px; font-style: italic; color: var(--primario); }
+.cuerpo { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.col.izq { width: 540px; max-width: 100%; }
+.col.der { width: 660px; max-width: 100%; }
+.tarjeta { background: var(--s-baja); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; border-left: 3px solid transparent; }
+.tarjeta.acento { border-left-color: var(--secundario); }
+.et { color: var(--suave); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.et.sep { margin-top: 12px; }
+.apagado { color: var(--apagado); font-size: 12px; }
+.suave { color: var(--suave); font-size: 13px; }
+.sub { font-size: 1.1rem; font-weight: 700; margin: 0; }
+.alerta { color: var(--primario); font-size: 13px; font-weight: 600; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 25px; }
+.sel { display: flex; align-items: center; gap: 4px; }
+.sel .et { width: 150px; flex: none; }
+.sel .num { flex: 1; text-align: center; font-size: 15px; }
+.lista-autos { height: 150px; overflow-y: auto; margin-top: 2px; scrollbar-width: thin; scrollbar-color: var(--s-max) var(--s-baja); }
+.fila-auto { display: flex; align-items: center; gap: 8px; min-height: 26px; padding-right: 8px; }
+.fila-auto .franja { width: 5px; height: 20px; flex: none; margin-right: 2px; }
+.fila-auto .lugar { width: 24px; color: var(--suave); font-size: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+.fila-auto .nombre { flex: 1 1 120px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fila-auto .cod { width: 44px; color: var(--suave); font-size: 12px; }
+.fila-auto .par, .fila-auto .control { display: inline-flex; gap: 2px; margin-left: auto; }
+.fila-auto .par { margin-left: 0; margin-right: 6px; }
+.modos { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 4px; }
+.modos .et { margin-left: 8px; }
+.pilotos { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.fila-esc { display: flex; align-items: center; gap: 0; height: 32px; }
+.fila-esc .franja { width: 5px; height: 24px; margin-right: 8px; flex: none; }
+.fila-esc .esc { width: 122px; flex: none; color: var(--suave); font-size: 12px; }
+.marco { display: inline-flex; padding: 2px; border: 0; }
+.marco.mio { background: var(--primario); }
+.btn.piloto { width: 232px; height: 28px; justify-content: flex-start; padding: 0 8px; border: 0; letter-spacing: .04em; font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; line-height: 28px; text-align: left; }
+.btn.piloto:hover:not(:disabled) { filter: brightness(1.25); color: inherit; background: inherit; }
+.btn.piloto:disabled { background: var(--s-alta) !important; color: var(--apagado) !important; filter: none; opacity: 1; }
+.grilla-cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 6px; }
+.btn.celda { height: 24px; padding: 0 4px; font-size: 10px; letter-spacing: .02em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; line-height: 24px; text-align: left; }
+.botones-fin { display: flex; gap: 8px; margin-top: 4px; }
+.botones-fin .btn { flex: 1; }
+.pie { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; min-height: 24px; }
+
+/* Tablas de resultados */
+.tabla { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.tabla.ancha { max-width: 760px; }
+.dos-tablas { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+.dos-tablas .tabla { flex: 1 1 420px; }
+.encabezado, .fila-res { display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+.encabezado { color: var(--suave); font-size: 11px; font-weight: 700; letter-spacing: .14em; margin-bottom: 2px; }
+.fila-res { height: 44px; background: var(--s-alta); border-left: 4px solid #444; }
+.encabezado .pos, .fila-res .pos { width: 48px; flex: none; }
+.fila-res .pos { font-size: 22px; font-weight: 800; }
+.fila-res .pos.oro { color: var(--oro); }
+.encabezado .nombre, .fila-res .nombre { flex: 1 1 150px; min-width: 0; }
+.fila-res .nombre { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.encabezado .num, .fila-res .num { width: 110px; flex: none; text-align: left; font-size: 14px; }
+#avisoGrilla { color: var(--primario); }
+
+@media (max-width: 1240px) { .col.izq, .col.der { width: 100%; } }
